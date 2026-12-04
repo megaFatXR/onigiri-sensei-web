@@ -1,6 +1,6 @@
 ---
 import niteLogo from '../assets/nite-logo.png';
-const lastUpdated = "July 3, 2026";
+const lastUpdated = "December 4, 2026";
 ---
 
 <html lang="en">
@@ -121,7 +121,7 @@ const lastUpdated = "July 3, 2026";
       </header>
 
       <div class="highlight-box">
-        <strong>Short version:</strong> Onigiri Sensei does not collect personal information. Your learning progress, settings, and nickname stay on your device. We use standard third-party services (Firebase, Appodeal) for analytics, crash reporting, and advertising.
+        <strong>Short version:</strong> Onigiri Sensei does not collect personal information. Your learning progress, settings, and nickname stay on your device. We use standard third-party services (Firebase, Appodeal) for analytics, crash reporting, and advertising. If you turn on the optional "Speak answers" feature, your device's speech recognition turns what you say into text to check your answer — we never record or store your voice.
       </div>
 
       <div class="section">
@@ -178,41 +178,52 @@ const lastUpdated = "July 3, 2026";
       </div>
 
       <div class="section">
-        <h2>4. Feedback</h2>
+        <h2>4. Microphone and Speech Recognition</h2>
+        <p>The quiz has an optional <strong>"Speak answers"</strong> feature, off by default. If you turn it on, the app asks for permission to use your microphone and speech recognition.</p>
+        <p>While a quiz question is on screen, what you say is converted to text by your device's built-in speech recognition service — Apple's speech recognition on iOS, Google's speech services on Android. Depending on your device and settings, that service may process the audio on Apple's or Google's servers, under their own privacy policies.</p>
+        <p>Onigiri Sensei uses the recognized text only to check your answer, on your device, and discards it when you move to the next question. We do not record, store, or send your voice or the recognized text to our servers, or to any analytics or advertising provider. Analytics only receive anonymous counts, such as how many answers in a round were spoken.</p>
+        <p>You can turn "Speak answers" off at any time on the quiz screen, or revoke microphone and speech recognition access in your device settings.</p>
+        <p><a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple Privacy Policy →</a> · <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy →</a></p>
+      </div>
+
+      <div class="section">
+        <h2>5. Feedback</h2>
         <p>The app includes an optional feedback form. If you choose to submit feedback, the text you enter is sent to a Google Firebase Firestore database. No name, email, or account information is attached — feedback is completely anonymous. We use it only to improve the app.</p>
       </div>
 
       <div class="section">
-        <h2>5. Children's Privacy</h2>
+        <h2>6. Children's Privacy</h2>
         <p>Onigiri Sensei is a Japanese language learning app suitable for all ages. We do not knowingly collect personal information from children under 13. Because the app does not require registration or any personal data to function, it is safe for use by children.</p>
         <p>Please note that Appodeal may serve ads to all users. Parents who prefer an ad-free experience can unlock content through in-app purchase.</p>
         <p>If you are a parent or guardian and believe your child has submitted information through the feedback form, please contact us at <a href="mailto:hello@onigirisensei.app">hello@onigirisensei.app</a> and we will delete it promptly.</p>
       </div>
 
       <div class="section">
-        <h2>6. Data Retention</h2>
+        <h2>7. Data Retention</h2>
         <p>Anonymous analytics and crash report data is retained by Firebase according to Google's standard retention policies. Anonymous feedback submitted via the in-app form is automatically deleted after 12 months.</p>
         <p>All local device data (nickname, progress, settings) is deleted when you uninstall the app.</p>
+        <p>Your voice and the text recognized from it are never retained by us (see section 4).</p>
       </div>
 
       <div class="section">
-        <h2>7. Your Rights</h2>
+        <h2>8. Your Rights</h2>
         <p>Because we do not collect personal information tied to your identity, there is no profile for us to look up, export, or delete. You can:</p>
         <ul>
           <li><strong>Reset all local data</strong> by uninstalling the app</li>
           <li><strong>Opt out of personalized ads</strong> on iOS via the App Tracking Transparency prompt, or on Android via your device's Ads settings</li>
+          <li><strong>Turn off "Speak answers"</strong> on the quiz screen, or revoke microphone and speech recognition access in your device settings</li>
           <li><strong>Disable Firebase Analytics</strong> collection is not currently available as an in-app toggle, but you can limit ad tracking via your device settings</li>
         </ul>
         <p>If you are in the EU/EEA and have specific GDPR requests, contact us at <a href="mailto:hello@onigirisensei.app">hello@onigirisensei.app</a>.</p>
       </div>
 
       <div class="section">
-        <h2>8. Changes to This Policy</h2>
+        <h2>9. Changes to This Policy</h2>
         <p>If we make material changes to this policy, we will update the "Last updated" date at the top of this page. We encourage you to review this page periodically.</p>
       </div>
 
       <div class="section">
-        <h2>9. Contact</h2>
+        <h2>10. Contact</h2>
         <p>NiteBunny Inc.<br />
         <a href="mailto:hello@onigirisensei.app">hello@onigirisensei.app</a></p>
       </div>
