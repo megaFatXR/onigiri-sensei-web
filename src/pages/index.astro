@@ -1,13 +1,15 @@
 ---
 import { Image } from 'astro:assets';
-import cardHanasu from '../assets/card-hanasu.png';
-import cardImasu from '../assets/card-imasu.png';
-import cardJitensha from '../assets/card-jitensha.png';
-import cardTakushii from '../assets/card-takushii.png';
-import cardOkiru from '../assets/card-okiru.png';
-import screenCardFlipped from '../assets/screen-card-flipped.png';
-import screenQuiz from '../assets/screen-quiz.png';
-import screenStatsWord from '../assets/screen-stats-word.png';
+import appIcon from '../assets/icon.png';
+import artHanashimasu from '../assets/art/hanashimasu.jpg';
+import artIkimasu from '../assets/art/ikimasu.jpg';
+import artImasu from '../assets/art/imasu.jpg';
+import artMimasu from '../assets/art/mimasu.jpg';
+import artOkimasu from '../assets/art/okimasu-wake.jpg';
+import artOokii from '../assets/art/ookii.jpg';
+import screenCardFlipped from '../assets/EN/screen-card-flipped.png';
+import screenQuiz from '../assets/EN/screen-quiz.png';
+import screenStatsOverall from '../assets/EN/screen-stats-overall.png';
 
 const appStoreUrl = 'https://apps.apple.com/us/app/onigiri-sensei/id6770698062';
 const playStoreUrl = 'https://play.google.com/store/apps/details?id=app.onigirisensei';
@@ -54,27 +56,38 @@ const playStoreUrl = 'https://play.google.com/store/apps/details?id=app.onigiris
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
   <style>
+    /* ─────────────────────────────────────────
+       STICKER LIGHT (2026-11 app redesign)
+       Flat pastel fills, #111 ink outlines, hard ink "lip" shadows on
+       stickers and pressables, Fredoka type, Zen Maru Gothic for Japanese.
+       No gradients, no blur. Same tokens as app-store-screens.html and the
+       app's src/constants/theme/colors.ts.
+    ───────────────────────────────────────── */
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
     :root {
-      --cream:    #FDF6E8;
-      --cream-mid: #F5E9CF;
-      --cream-deep: #EDDAB4;
-      --gold:     #C8943A;
-      --gold-dark: #B07D2E;
-      --brown:    #2C1A06;
-      --brown-mid: #7A5428;
-      --dark:     #0E0E0E;
+      --ink:       #111111;
+      --ink-soft:  #3a3530;
+      --bubblegum: #FFA3EA;
+      --lime:      #E6F24B;
+      --sky:       #5BB8FF;
+      --violet:    #6C47FF;
+      --gold:      #FFBE3B;
+      --backdrop:  #E6E6EB;
+      --white:     #FFFFFF;
+      --line:      2.5px;
+      --jp: 'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', sans-serif;
     }
 
     html { scroll-behavior: smooth; }
 
     body {
-      font-family: 'Nunito', system-ui, sans-serif;
-      background: var(--cream);
-      color: var(--brown);
+      font-family: 'Fredoka', system-ui, sans-serif;
+      font-weight: 500;
+      background: var(--white);
+      color: var(--ink);
     }
 
     /* ─── NAV ─── */
@@ -82,47 +95,68 @@ const playStoreUrl = 'https://play.google.com/store/apps/details?id=app.onigiris
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(253, 246, 232, 0.88);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(200, 148, 58, 0.15);
+      background: var(--white);
+      border-bottom: var(--line) solid var(--ink);
       padding: 0 40px;
-      height: 60px;
+      height: 64px;
       display: flex;
       align-items: center;
       justify-content: space-between;
     }
 
     .nav-logo {
-      font-size: 18px;
-      font-weight: 900;
-      color: var(--brown);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--ink);
       text-decoration: none;
-      letter-spacing: -0.3px;
     }
 
-    .nav-links {
-      display: flex;
-      gap: 28px;
-      list-style: none;
+    .nav-logo img {
+      width: 36px;
+      height: 36px;
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      display: block;
     }
+
+    .nav-links { display: flex; gap: 28px; list-style: none; }
 
     .nav-links a {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--brown-mid);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
       text-decoration: none;
-      transition: color 0.2s;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 2px;
     }
 
-    .nav-links a:hover { color: var(--gold); }
+    .nav-links a:hover { text-decoration-line: underline; }
+
+    /* ─── TAG: a tilted white pill sticker (as on the store screens) ─── */
+    .tag {
+      display: inline-block;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      color: var(--ink);
+      background: var(--white);
+      border: var(--line) solid var(--ink);
+      border-radius: 999px;
+      padding: 5px 16px 6px;
+      box-shadow: 3px 3px 0 var(--ink);
+      transform: rotate(-3deg);
+    }
 
     /* ─── HERO ─── */
     .hero {
       position: relative;
       overflow: hidden;
-      min-height: calc(100vh - 60px);
-      background: linear-gradient(150deg, #FEF8EE 0%, var(--cream-mid) 55%, var(--cream-deep) 100%);
+      min-height: calc(100vh - 64px);
+      background: var(--lime);
+      border-bottom: var(--line) solid var(--ink);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -130,13 +164,15 @@ const playStoreUrl = 'https://play.google.com/store/apps/details?id=app.onigiris
       gap: 60px;
     }
 
-    /* ambient oversized kana behind the content */
+    /* oversized outline kana behind the content */
     .hero::before,
     .hero::after {
       position: absolute;
+      font-family: var(--jp);
       font-weight: 900;
       line-height: 1;
-      color: rgba(176, 125, 46, 0.07);
+      color: transparent;
+      -webkit-text-stroke: 2.5px rgba(17, 17, 17, 0.13);
       pointer-events: none;
       user-select: none;
     }
@@ -144,14 +180,14 @@ const playStoreUrl = 'https://play.google.com/store/apps/details?id=app.onigiris
     .hero::before {
       content: 'あ';
       font-size: clamp(280px, 38vw, 560px);
-      top: -60px;
+      top: -70px;
       right: -70px;
     }
 
     .hero::after {
       content: '語';
       font-size: clamp(200px, 26vw, 380px);
-      bottom: -70px;
+      bottom: -80px;
       left: -50px;
     }
 
@@ -163,52 +199,46 @@ const playStoreUrl = 'https://play.google.com/store/apps/details?id=app.onigiris
       z-index: 2;
     }
 
-    .hero-badge {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: var(--gold-dark);
-      margin-bottom: 20px;
-    }
+    .hero-text .tag { margin-bottom: 22px; }
 
     .hero-h1 {
-      font-size: clamp(48px, 6vw, 72px);
-      font-weight: 900;
-      color: var(--brown);
-      line-height: 1.06;
+      font-size: clamp(52px, 6.4vw, 80px);
+      font-weight: 700;
+      line-height: 1.02;
+      letter-spacing: -1px;
       margin-bottom: 20px;
     }
 
     .hero-sub {
-      font-size: 18px;
-      font-weight: 600;
-      color: var(--brown-mid);
-      line-height: 1.65;
-      margin-bottom: 36px;
-      max-width: 400px;
+      font-size: 19px;
+      font-weight: 500;
+      line-height: 1.55;
+      color: var(--ink-soft);
+      margin-bottom: 34px;
+      max-width: 420px;
     }
 
+    /* store buttons: the app's primary button — bubblegum face, ink ring, ink lip
+       that presses down on hover/tap */
     .store-btn {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      background: var(--brown);
-      color: #fff;
+      background: var(--bubblegum);
+      color: var(--ink);
       text-decoration: none;
-      padding: 14px 28px;
-      border-radius: 50px;
-      font-size: 15px;
-      font-weight: 800;
-      letter-spacing: 0.2px;
-      transition: transform 0.2s, background 0.2s;
+      border: var(--line) solid var(--ink);
+      border-radius: 999px;
+      padding: 12px 26px 13px;
+      font-size: 17px;
+      font-weight: 600;
+      box-shadow: 0 5px 0 var(--ink);
+      transition: transform 0.12s ease-out, box-shadow 0.12s ease-out;
     }
 
-    .store-btn:hover {
-      background: #1a0a00;
-      transform: translateY(-2px);
-    }
+    .store-btn:hover { transform: translateY(2px); box-shadow: 0 3px 0 var(--ink); }
+    .store-btn:active { transform: translateY(5px); box-shadow: 0 0 0 var(--ink); }
+    .store-btn:focus-visible { outline: 3px solid var(--violet); outline-offset: 3px; }
 
     .store-btn svg {
       width: auto;
@@ -217,11 +247,11 @@ const playStoreUrl = 'https://play.google.com/store/apps/details?id=app.onigiris
       flex-shrink: 0;
     }
 
-    /* download row: store badges + QR */
+    /* download row: store buttons + QR */
     .hero-cta {
       display: flex;
       align-items: center;
-      gap: 22px;
+      gap: 24px;
       flex-wrap: wrap;
     }
 
@@ -229,68 +259,112 @@ const playStoreUrl = 'https://play.google.com/store/apps/details?id=app.onigiris
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      gap: 12px;
+      gap: 14px;
     }
 
     .hero-qr {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
+      text-decoration: none;
     }
 
     .qr-card {
-      width: 104px;
-      height: 104px;
-      background: #fff;
-      border: 1px solid rgba(200, 148, 58, 0.3);
-      border-radius: 16px;
-      padding: 11px;
-      box-shadow: 0 10px 30px rgba(90, 50, 0, 0.12);
+      width: 108px;
+      height: 108px;
+      background: var(--white);
+      border: var(--line) solid var(--ink);
+      border-radius: 18px;
+      padding: 10px;
+      transform: rotate(3deg);
       flex-shrink: 0;
     }
 
-    .qr-card svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
+    .qr-card svg { width: 100%; height: 100%; display: block; }
 
     .hero-qr-label {
-      font-size: 13px;
-      font-weight: 800;
-      line-height: 1.3;
-      color: var(--brown-mid);
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--ink);
       max-width: 90px;
     }
 
-    /* feature chips under the CTA */
+    /* feature chips under the CTA: flat white pills (not pressable, so no lip) */
     .hero-features {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
       list-style: none;
-      margin-top: 28px;
+      margin-top: 30px;
     }
 
     .hero-features li {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--brown-mid);
-      background: rgba(255, 255, 255, 0.55);
-      border: 1px solid rgba(200, 148, 58, 0.25);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      background: var(--white);
+      border: 2px solid var(--ink);
       border-radius: 999px;
-      padding: 7px 14px;
+      padding: 6px 14px 7px;
     }
 
+    /* ─── STICKER CARD: the app's main card (white face, ink ring, ink lip) ─── */
+    .card {
+      position: absolute;
+      background: var(--white);
+      border: 3px solid var(--ink);
+      border-radius: 26px;
+      padding: 9px 9px 0;
+      box-shadow: 6px 7px 0 var(--ink);
+    }
+
+    .card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1;
+      object-fit: cover;
+      border-radius: 18px;
+    }
+
+    .card-label {
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      text-align: center;
+      padding: 12px 6px 15px;
+      white-space: nowrap;
+    }
+
+    /* kanji badge: a round sticker on a card's corner (the splash's 日本語 badge) */
+    .badge {
+      position: absolute;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 3px solid var(--ink);
+      border-radius: 999px;
+      box-shadow: 3px 4px 0 var(--ink);
+      font-family: var(--jp);
+      font-weight: 900;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .spark { position: absolute; z-index: 5; width: 34px; height: 34px; }
+    .spark path { stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; }
+
     /* hero cards — floating 3-2 fan (3 across the top, 2 nestled below).
-       A fixed 620×680 coordinate space lets the whole composition scale
+       A fixed 620×600 coordinate space lets the whole composition scale
        uniformly via --fan-scale at every breakpoint. */
     .hero-cards {
       position: relative;
       z-index: 1;
       --fan-scale: 1;
       width: calc(620px * var(--fan-scale));
-      height: calc(680px * var(--fan-scale));
+      height: calc(600px * var(--fan-scale));
       flex-shrink: 0;
     }
 
@@ -299,51 +373,39 @@ const playStoreUrl = 'https://play.google.com/store/apps/details?id=app.onigiris
       top: 0;
       left: 50%;
       width: 620px;
-      height: 680px;
+      height: 600px;
       transform: translateX(-50%) scale(var(--fan-scale, 1));
       transform-origin: top center;
     }
 
-    .hero-cards img {
-      position: absolute;
-      height: auto;
-      filter: drop-shadow(0 20px 50px rgba(90, 50, 0, 0.22));
-      --tx: 0px;
-      --r: 0deg;
-      transform: translateX(var(--tx)) rotate(var(--r));
+    /* --tx/--r come from the .fan-* rules; no defaults here, since this selector
+       is more specific and would override them */
+    .hero-cards .card {
+      transform: translateX(var(--tx, 0px)) rotate(var(--r, 0deg));
       animation: card-float 7s ease-in-out infinite;
     }
 
     @keyframes card-float {
-      0%, 100% { transform: translateX(var(--tx)) rotate(var(--r)) translateY(0); }
-      50%      { transform: translateX(var(--tx)) rotate(var(--r)) translateY(-12px); }
+      0%, 100% { transform: translateX(var(--tx, 0px)) rotate(var(--r, 0deg)) translateY(0); }
+      50%      { transform: translateX(var(--tx, 0px)) rotate(var(--r, 0deg)) translateY(-12px); }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .hero-cards img { animation: none; }
+      .hero-cards .card { animation: none; }
+      .store-btn { transition: none; }
     }
 
-    /* top row — Bicycle · protagonist · Taxi; the side cards sit higher
-       than the centre so their characters peek above the protagonist card */
-    .hero-cards img:nth-child(1) {
-      width: 300px; left: 0; top: 0; --r: -13deg; z-index: 2;
-      animation-delay: -1.5s;
-    }
-    .hero-cards img:nth-child(3) {
-      width: 310px; left: 50%; top: 40px; --tx: -50%; z-index: 3;
-    }
-    .hero-cards img:nth-child(5) {
-      width: 300px; right: 0; top: 0; --r: 13deg; z-index: 2;
-      animation-delay: -6s;
-    }
+    /* top row — the side cards tilt out, the protagonist sits in the middle */
+    .hero-cards .fan-tl { width: 230px; left: 0;   top: 26px; --r: -12deg; z-index: 2; animation-delay: -1.5s; }
+    .hero-cards .fan-tm { width: 270px; left: 50%; top: 0;    --tx: -50%; --r: -2deg; z-index: 3; }
+    .hero-cards .fan-tr { width: 230px; right: 0;  top: 26px; --r: 12deg;  z-index: 2; animation-delay: -6s; }
     /* bottom row */
-    .hero-cards img:nth-child(2) {
-      width: 300px; left: 8px; bottom: 0; --r: -7deg; z-index: 4;
-      animation-delay: -4.5s;
-    }
-    .hero-cards img:nth-child(4) {
-      width: 300px; right: 8px; bottom: 0; --r: 7deg; z-index: 4;
-      animation-delay: -3s;
+    .hero-cards .fan-bl { width: 230px; left: 44px;  bottom: 0; --r: -6deg; z-index: 4; animation-delay: -4.5s; }
+    .hero-cards .fan-br { width: 230px; right: 44px; bottom: 0; --r: 7deg;  z-index: 4; animation-delay: -3s; }
+
+    .fan-tm .badge {
+      width: 84px; height: 84px; top: -24px; right: -28px;
+      background: var(--bubblegum); font-size: 26px; transform: rotate(10deg);
     }
 
     /* mid-desktop: tighten the gap/text a touch so the fan still fits
@@ -355,7 +417,7 @@ const playStoreUrl = 'https://play.google.com/store/apps/details?id=app.onigiris
 
     /* stacked layout: fan on top, text below (iPad-landscape and down) */
     @media (max-width: 1200px) {
-      .hero { flex-direction: column; text-align: center; gap: 36px; }
+      .hero { flex-direction: column; text-align: center; gap: 40px; }
       .hero::before { font-size: 280px; top: -40px; right: -90px; }
       .hero::after { font-size: 200px; bottom: -50px; left: -70px; }
       .hero-text { max-width: 100%; }
@@ -365,211 +427,188 @@ const playStoreUrl = 'https://play.google.com/store/apps/details?id=app.onigiris
       /* side by side once the text column is full width, wrapping on phones */
       .store-btns { flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: center; }
       .hero-features { justify-content: center; }
-      /* slightly smaller fan + larger title so the headline stays above
-         the fold once the layout stacks */
       .hero-cards { order: -1; --fan-scale: 0.86; }
-      .hero-h1 { font-size: clamp(48px, 8vw, 72px); }
+      .hero-h1 { font-size: clamp(48px, 8vw, 76px); }
     }
 
-    /* below this the two store badges no longer fit side by side — stack them
+    /* below this the two store buttons no longer fit side by side — stack them
        as equal-width pills instead of leaving a ragged edge */
     @media (max-width: 592px) {
       .store-btns { width: min(100%, 320px); }
       .store-btn { width: 100%; justify-content: center; padding-left: 18px; padding-right: 18px; }
     }
 
-    /* progressive shrink of the fan as the viewport narrows. Below 720px we
-       also reclaim some side padding so the cards can run a bit wider. */
-    @media (max-width: 720px) { .hero { padding-left: 24px; padding-right: 24px; } }
+    @media (max-width: 720px) {
+      nav { padding: 0 20px; }
+      .hero { padding: 48px 24px 56px; }
+    }
     @media (max-width: 680px) { .hero-cards { --fan-scale: 0.88; } }
     @media (max-width: 600px) { .hero-cards { --fan-scale: 0.76; } }
-    @media (max-width: 520px) { .hero-cards { --fan-scale: 0.63; } }
-    @media (max-width: 440px) { .hero-cards { --fan-scale: 0.53; } }
-    @media (max-width: 380px) { .hero-cards { --fan-scale: 0.47; } }
-    @media (max-width: 340px) { .hero-cards { --fan-scale: 0.40; } }
+    @media (max-width: 520px) { .hero-cards { --fan-scale: 0.64; } }
+    @media (max-width: 440px) { .hero-cards { --fan-scale: 0.55; } }
+    @media (max-width: 380px) { .hero-cards { --fan-scale: 0.49; } }
+    @media (max-width: 340px) { .hero-cards { --fan-scale: 0.42; } }
 
-    /* ─── SCREENSHOTS SECTION ─── */
-    .screenshots-section {
-      background: var(--dark);
-      padding: 80px 0 100px;
+    /* ─── FEATURES ─── */
+    .features-section {
+      background: var(--white);
+      padding: 88px 0 104px;
       overflow: hidden;
     }
 
-    .screenshots-heading {
+    .features-heading {
       text-align: center;
       padding: 0 40px;
-      margin-bottom: 56px;
+      margin-bottom: 64px;
     }
 
-    .screenshots-heading h2 {
-      font-size: clamp(30px, 4vw, 46px);
-      font-weight: 900;
-      color: #fff;
-      line-height: 1.1;
+    .features-heading h2 {
+      font-size: clamp(32px, 4.2vw, 50px);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.5px;
       margin-bottom: 14px;
     }
 
-    .screenshots-heading p {
-      font-size: 17px;
-      font-weight: 600;
-      color: #6A7A8A;
-      line-height: 1.6;
+    .features-heading p {
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--ink-soft);
+      line-height: 1.55;
     }
 
+    /* phone: ink body with a hard lip */
     .phone {
       position: relative;
-      background: #141414;
-      border-radius: 48px;
-      padding: 11px;
-      box-shadow:
-        0 0 0 1px #2C2C2C,
-        0 40px 100px rgba(0,0,0,0.5),
-        inset 0 0 0 2px rgba(255,255,255,0.04);
-    }
-
-    .phone::before {
-      content: '';
-      position: absolute;
-      top: 15px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 88px;
-      height: 26px;
-      background: #000;
-      border-radius: 18px;
-      z-index: 10;
+      background: var(--ink);
+      border-radius: 30px;
+      padding: 6px;
+      box-shadow: 5px 6px 0 rgba(17, 17, 17, 0.28);
     }
 
     .phone-screen {
-      border-radius: 38px;
+      border-radius: 24px;
       overflow: hidden;
-      background: #E5E5EA;
+      background: var(--backdrop);
     }
 
-    .phone-screen img {
-      width: 100%;
-      display: block;
-    }
+    .phone-screen img { width: 100%; height: auto; display: block; }
 
-    .tag {
-      display: block;
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      margin-bottom: 10px;
-    }
-
-
-    /* ─── FEATURES GRID (image beside text; 2×2 desktop, stacked mobile) ─── */
+    /* 2×2 on desktop, stacked on mobile; media breaks out of the box edges */
     .features-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 24px;
-      max-width: 1080px;
+      gap: 28px;
+      max-width: 1100px;
       margin: 0 auto;
-      padding: 0 40px;
+      padding: 0 48px;
     }
 
     .feature-row {
       display: flex;
       align-items: center;
-      gap: 26px;
-      border-radius: 24px;
-      padding: 30px 28px;
+      gap: 28px;
+      border: var(--line) solid var(--ink);
+      border-radius: 28px;
+      padding: 32px 30px;
     }
 
     .feature-row:nth-child(even) { flex-direction: row-reverse; }
 
-    /* media breaks out of the box edges, sticker-style */
     .feature-media {
       flex: 0 0 38%;
-      max-width: 210px;
-      margin: -22px 0;
+      max-width: 200px;
+      margin: -26px 0;
       position: relative;
       z-index: 1;
     }
 
-    .feature-row:nth-child(odd) .feature-media { margin-left: -52px; }
-    .feature-row:nth-child(even) .feature-media { margin-right: -52px; }
+    .feature-row:nth-child(odd) .feature-media { margin-left: -54px; }
+    .feature-row:nth-child(even) .feature-media { margin-right: -54px; }
 
-    .feature-media img {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-
-    .feature-card {
+    .feature-media .card {
+      position: relative;
       transform: rotate(-5deg);
-      filter: drop-shadow(0 10px 24px rgba(90, 50, 0, 0.25));
+      border-radius: 22px;
+      padding: 7px 7px 0;
+      box-shadow: 5px 6px 0 var(--ink);
     }
 
-    .feature-media .phone {
-      border-radius: 26px;
-      padding: 6px;
-      transform: rotate(4deg);
+    .feature-media .card img { border-radius: 15px; }
+    .feature-media .card-label { font-size: 17px; padding: 9px 4px 11px; }
+
+    .feature-media .card .badge {
+      width: 58px; height: 58px; top: -18px; left: -20px;
+      background: var(--lime); font-size: 18px; transform: rotate(-10deg);
     }
 
+    .feature-media .phone { transform: rotate(4deg); }
     .feature-row:nth-child(even) .feature-media .phone { transform: rotate(-4deg); }
-    .feature-row:nth-child(4) .feature-media .phone { transform: rotate(4deg); }
-
-    .feature-media .phone::before {
-      top: 9px;
-      width: 40px;
-      height: 12px;
-      border-radius: 8px;
-    }
-
-    .feature-media .phone-screen { border-radius: 20px; }
 
     .feature-copy { flex: 1; min-width: 0; }
-    .feature-copy .tag { font-size: 13px; letter-spacing: 2.5px; margin-bottom: 8px; }
-    .feature-copy h3 { font-size: 26px; font-weight: 900; line-height: 1.15; margin-bottom: 10px; }
-    .feature-copy p { font-size: 15px; font-weight: 600; line-height: 1.6; }
+    .feature-copy .tag { font-size: 14px; margin-bottom: 14px; }
+    .feature-copy h3 { font-size: 30px; font-weight: 700; line-height: 1.08; margin-bottom: 10px; }
+    .feature-copy p { font-size: 16.5px; font-weight: 500; line-height: 1.5; color: var(--ink-soft); }
 
-    .f-vocab { background: linear-gradient(162deg, #FFFBF0 0%, #F9EDCC 100%); }
-    .f-vocab .tag { color: #B07D2E; }
-    .f-vocab h3 { color: #2C1A06; }
-    .f-vocab p { color: #7A5428; }
+    .feature-copy .jp-pair {
+      display: inline-block;
+      margin-top: 14px;
+      font-family: var(--jp);
+      font-weight: 900;
+      font-size: 17px;
+      background: var(--lime);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 4px 14px 5px;
+      transform: rotate(-3deg);
+    }
 
-    .f-conj { background: linear-gradient(158deg, #EEF6EE 0%, #BCE0BE 100%); }
-    .f-conj .tag { color: #2A7A2E; }
-    .f-conj h3 { color: #19391A; }
-    .f-conj p { color: #3A6440; }
+    .feature-copy .jp-pair .arrow { font-family: 'Fredoka', sans-serif; font-weight: 600; opacity: 0.5; margin: 0 6px; }
 
-    .f-quiz { background: linear-gradient(158deg, #FFF6EE 0%, #FFD0A0 100%); }
-    .f-quiz .tag { color: #C84C08; }
-    .f-quiz h3 { color: #2C1000; }
-    .f-quiz p { color: #7A3808; }
+    .f-vocab    { background: var(--bubblegum); }
+    .f-conj     { background: var(--sky); }
+    .f-quiz     { background: var(--gold); }
+    .f-progress { background: var(--violet); }
+    .f-progress h3,
+    .f-progress p { color: var(--white); }
+    .f-progress .tag { transform: rotate(3deg); }
+    .f-progress .phone { box-shadow: 5px 6px 0 rgba(0, 0, 0, 0.35); }
 
-    .f-progress { background: linear-gradient(158deg, #1C2236 0%, #0D1220 100%); }
-    .f-progress .tag { color: #5AABF0; }
-    .f-progress h3 { color: #fff; }
-    .f-progress p { color: #8FA4C0; }
-
-    @media (max-width: 860px) {
-      .screenshots-section { padding: 56px 0 64px; }
-      .screenshots-heading { margin-bottom: 36px; padding: 0 24px; }
+    @media (max-width: 960px) {
+      .features-section { padding: 64px 0 72px; }
+      .features-heading { margin-bottom: 44px; padding: 0 24px; }
 
       .features-grid {
         grid-template-columns: 1fr;
-        gap: 16px;
-        padding: 0 20px;
+        gap: 22px;
+        max-width: 560px;
+        padding: 0 24px 0 44px;
       }
 
-      .feature-row { gap: 20px; padding: 24px 20px; }
-      .feature-media { max-width: 170px; margin: -14px 0; }
-      .feature-row:nth-child(odd) .feature-media { margin-left: -34px; }
-      .feature-row:nth-child(even) .feature-media { margin-right: -34px; }
-      .feature-copy h3 { font-size: 22px; margin-bottom: 8px; }
-      .feature-copy p { font-size: 14px; line-height: 1.55; }
+      .feature-row { gap: 22px; padding: 26px 22px; }
+      .feature-row:nth-child(even) { padding-right: 22px; }
+      .feature-media { max-width: 170px; margin: -16px 0; }
+      .feature-row:nth-child(odd) .feature-media { margin-left: -40px; }
+      .feature-row:nth-child(even) .feature-media { margin-right: -40px; }
+      .feature-copy h3 { font-size: 25px; margin-bottom: 8px; }
+      .feature-copy p { font-size: 15px; }
+    }
+
+    @media (max-width: 480px) {
+      .features-grid { padding: 0 20px 0 34px; }
+      .feature-media { flex-basis: 40%; }
+      .feature-row:nth-child(odd) .feature-media { margin-left: -32px; }
+      .feature-row:nth-child(even) .feature-media { margin-right: -32px; }
+      .feature-row:nth-child(even) { padding-right: 18px; }
+      .feature-copy h3 { font-size: 22px; }
+      .feature-copy .tag { font-size: 13px; padding: 4px 12px 5px; }
     }
 
     /* ─── FOOTER ─── */
     footer {
-      background: var(--cream-mid);
-      border-top: 1px solid rgba(200,148,58,0.2);
-      padding: 32px 40px;
+      background: var(--backdrop);
+      border-top: var(--line) solid var(--ink);
+      padding: 30px 40px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -577,26 +616,22 @@ const playStoreUrl = 'https://play.google.com/store/apps/details?id=app.onigiris
       flex-wrap: wrap;
     }
 
-    .footer-copy {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--brown-mid);
-    }
+    .footer-copy { font-size: 14px; font-weight: 500; color: var(--ink-soft); }
 
-    .footer-links {
-      display: flex;
-      gap: 24px;
-      list-style: none;
-    }
+    .footer-links { display: flex; gap: 24px; list-style: none; }
 
     .footer-links a {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--brown-mid);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
       text-decoration: none;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 2px;
     }
 
-    .footer-links a:hover { color: var(--gold); }
+    .footer-links a:hover { text-decoration-line: underline; }
+
+    @media (max-width: 720px) { footer { padding: 26px 20px; } }
   </style>
 </head>
 
@@ -604,7 +639,10 @@ const playStoreUrl = 'https://play.google.com/store/apps/details?id=app.onigiris
 
   <!-- NAV -->
   <nav>
-    <a class="nav-logo" href="/">Onigiri Sensei</a>
+    <a class="nav-logo" href="/">
+      <Image src={appIcon} width={36} densities={[1, 2, 3]} alt="" />
+      Onigiri Sensei
+    </a>
     <ul class="nav-links">
       <li><a href="/privacy-policy">Privacy Policy</a></li>
     </ul>
@@ -613,11 +651,11 @@ const playStoreUrl = 'https://play.google.com/store/apps/details?id=app.onigiris
   <!-- HERO -->
   <section class="hero">
     <div class="hero-text">
-      <span class="hero-badge">Now available on iOS &amp; Android</span>
-      <h1 class="hero-h1">Japanese<br>that sticks.</h1>
+      <span class="tag">Now on iOS &amp; Android</span>
+      <h1 class="hero-h1">Drill it.<br>Keep it.</h1>
       <p class="hero-sub">
-        Meet your new Japanese tutor. He's adorable,
-        he's dedicated, and he's made of rice.
+        Japanese vocabulary and conjugation drills that actually stay
+        with you, led by your adorable rice ball sensei.
       </p>
       <div class="hero-cta">
         <div class="store-btns">
@@ -639,7 +677,7 @@ const playStoreUrl = 'https://play.google.com/store/apps/details?id=app.onigiris
         <a class="hero-qr" href={appStoreUrl} target="_blank" rel="noopener" aria-label="Scan or tap to download Onigiri Sensei on the App Store">
           <div class="qr-card">
             <svg viewBox="0 0 41 41" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="QR code linking to Onigiri Sensei on the App Store">
-              <path stroke="#2C1A06" d="M4 4.5h7m2 0h1m8 0h3m2 0h1m2 0h7M4 5.5h1m5 0h1m4 0h1m3 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m1 0h1m1 0h3m1 0h2m2 0h6m2 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m1 0h2m5 0h1m2 0h2m2 0h3m1 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m1 0h1m2 0h11m1 0h2m1 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m1 0h1m1 0h1m1 0h3m6 0h1m4 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 11.5h1m1 0h2m2 0h1m1 0h1m2 0h1m1 0h2m1 0h1M4 12.5h1m1 0h5m2 0h2m2 0h2m1 0h3m3 0h3m1 0h5M5 13.5h2m1 0h2m1 0h1m2 0h4m2 0h5m1 0h3m1 0h2m1 0h2m1 0h1M4 14.5h2m1 0h2m1 0h2m2 0h2m1 0h3m1 0h1m2 0h2m6 0h1m1 0h2M8 15.5h1m7 0h2m1 0h1m1 0h3m1 0h6m1 0h4M7 16.5h1m2 0h1m2 0h2m3 0h3m3 0h1m1 0h1m1 0h2m2 0h2m2 0h1M4 17.5h3m2 0h1m1 0h2m1 0h1m1 0h1m2 0h1m1 0h5m1 0h1m2 0h1m2 0h4M4 18.5h1m1 0h3m1 0h1m2 0h1m2 0h6m2 0h2m3 0h2m2 0h1m1 0h1M13 19.5h1m1 0h1m1 0h1m1 0h1m5 0h1m3 0h2m1 0h3M4 20.5h3m1 0h3m3 0h1m4 0h3m4 0h1m2 0h1m1 0h2m3 0h1M4 21.5h1m1 0h2m3 0h3m4 0h1m1 0h1m2 0h5m2 0h2m1 0h2m1 0h1M4 22.5h3m1 0h3m1 0h1m1 0h3m2 0h2m1 0h1m2 0h2m1 0h2m1 0h2m1 0h2M6 23.5h1m5 0h3m4 0h1m3 0h3m2 0h2m1 0h4m1 0h1M4 24.5h1m3 0h1m1 0h1m1 0h1m1 0h2m2 0h2m2 0h4m2 0h2m1 0h3m1 0h2M4 25.5h1m4 0h1m2 0h3m1 0h1m2 0h2m4 0h3m2 0h2m4 0h1M4 26.5h1m1 0h3m1 0h1m2 0h3m2 0h1m5 0h2m7 0h3M4 27.5h1m1 0h1m2 0h1m1 0h4m5 0h1m3 0h2m1 0h3m1 0h6M4 28.5h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m5 0h1m4 0h1m1 0h6m1 0h2M12 29.5h2m1 0h1m2 0h1m1 0h2m1 0h1m1 0h1m1 0h2m3 0h1m1 0h1m1 0h1M4 30.5h7m2 0h4m1 0h4m2 0h2m1 0h2m1 0h1m1 0h1m1 0h2M4 31.5h1m5 0h1m1 0h1m1 0h4m2 0h3m1 0h2m1 0h2m3 0h5M4 32.5h1m1 0h3m1 0h1m1 0h3m3 0h1m1 0h1m7 0h6m1 0h2M4 33.5h1m1 0h3m1 0h1m1 0h2m2 0h1m1 0h2m2 0h2m4 0h2m2 0h1m1 0h1m1 0h1M4 34.5h1m1 0h3m1 0h1m1 0h1m1 0h1m3 0h6m1 0h2m1 0h4M4 35.5h1m5 0h1m2 0h7m3 0h1m1 0h1m1 0h1m1 0h2m1 0h3M4 36.5h7m1 0h2m3 0h1m1 0h1m1 0h3m2 0h3m1 0h2m3 0h1"/>
+              <path stroke="#111111" d="M4 4.5h7m2 0h1m8 0h3m2 0h1m2 0h7M4 5.5h1m5 0h1m4 0h1m3 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m1 0h1m1 0h3m1 0h2m2 0h6m2 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m1 0h2m5 0h1m2 0h2m2 0h3m1 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m1 0h1m2 0h11m1 0h2m1 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m1 0h1m1 0h1m1 0h3m6 0h1m4 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 11.5h1m1 0h2m2 0h1m1 0h1m2 0h1m1 0h2m1 0h1M4 12.5h1m1 0h5m2 0h2m2 0h2m1 0h3m3 0h3m1 0h5M5 13.5h2m1 0h2m1 0h1m2 0h4m2 0h5m1 0h3m1 0h2m1 0h2m1 0h1M4 14.5h2m1 0h2m1 0h2m2 0h2m1 0h3m1 0h1m2 0h2m6 0h1m1 0h2M8 15.5h1m7 0h2m1 0h1m1 0h3m1 0h6m1 0h4M7 16.5h1m2 0h1m2 0h2m3 0h3m3 0h1m1 0h1m1 0h2m2 0h2m2 0h1M4 17.5h3m2 0h1m1 0h2m1 0h1m1 0h1m2 0h1m1 0h5m1 0h1m2 0h1m2 0h4M4 18.5h1m1 0h3m1 0h1m2 0h1m2 0h6m2 0h2m3 0h2m2 0h1m1 0h1M13 19.5h1m1 0h1m1 0h1m1 0h1m5 0h1m3 0h2m1 0h3M4 20.5h3m1 0h3m3 0h1m4 0h3m4 0h1m2 0h1m1 0h2m3 0h1M4 21.5h1m1 0h2m3 0h3m4 0h1m1 0h1m2 0h5m2 0h2m1 0h2m1 0h1M4 22.5h3m1 0h3m1 0h1m1 0h3m2 0h2m1 0h1m2 0h2m1 0h2m1 0h2m1 0h2M6 23.5h1m5 0h3m4 0h1m3 0h3m2 0h2m1 0h4m1 0h1M4 24.5h1m3 0h1m1 0h1m1 0h1m1 0h2m2 0h2m2 0h4m2 0h2m1 0h3m1 0h2M4 25.5h1m4 0h1m2 0h3m1 0h1m2 0h2m4 0h3m2 0h2m4 0h1M4 26.5h1m1 0h3m1 0h1m2 0h3m2 0h1m5 0h2m7 0h3M4 27.5h1m1 0h1m2 0h1m1 0h4m5 0h1m3 0h2m1 0h3m1 0h6M4 28.5h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m5 0h1m4 0h1m1 0h6m1 0h2M12 29.5h2m1 0h1m2 0h1m1 0h2m1 0h1m1 0h1m1 0h2m3 0h1m1 0h1m1 0h1M4 30.5h7m2 0h4m1 0h4m2 0h2m1 0h2m1 0h1m1 0h1m1 0h2M4 31.5h1m5 0h1m1 0h1m1 0h4m2 0h3m1 0h2m1 0h2m3 0h5M4 32.5h1m1 0h3m1 0h1m1 0h3m3 0h1m1 0h1m7 0h6m1 0h2M4 33.5h1m1 0h3m1 0h1m1 0h2m2 0h1m1 0h2m2 0h2m4 0h2m2 0h1m1 0h1m1 0h1M4 34.5h1m1 0h3m1 0h1m1 0h1m1 0h1m3 0h6m1 0h2m1 0h4M4 35.5h1m5 0h1m2 0h7m3 0h1m1 0h1m1 0h1m1 0h2m1 0h3M4 36.5h7m1 0h2m3 0h1m1 0h1m1 0h3m2 0h3m1 0h2m3 0h1"/>
             </svg>
           </div>
           <span class="hero-qr-label">Scan for iPhone</span>
@@ -653,30 +691,53 @@ const playStoreUrl = 'https://play.google.com/store/apps/details?id=app.onigiris
       </ul>
     </div>
 
-    <div class="hero-cards">
+    <div class="hero-cards" aria-hidden="true">
       <div class="hero-cards-fan">
-        <Image src={cardJitensha} width={225} densities={[1, 2, 3]} quality={90} alt="Bicycle card" />
-        <Image src={cardOkiru} width={255} densities={[1, 2, 3]} quality={90} alt="To wake up card" />
-        <Image src={cardImasu} width={250} densities={[1, 2, 3]} quality={90} alt="To exist card" />
-        <Image src={cardHanasu} width={255} densities={[1, 2, 3]} quality={90} alt="To speak card" />
-        <Image src={cardTakushii} width={225} densities={[1, 2, 3]} quality={90} alt="Taxi card" />
+        <div class="card fan-tl">
+          <Image src={artHanashimasu} width={212} densities={[1, 2, 3]} quality={85} alt="" />
+          <div class="card-label">To speak</div>
+        </div>
+        <div class="card fan-bl">
+          <Image src={artMimasu} width={212} densities={[1, 2, 3]} quality={85} alt="" />
+          <div class="card-label">To see</div>
+        </div>
+        <div class="card fan-tm">
+          <div class="badge">行く</div>
+          <Image src={artIkimasu} width={252} densities={[1, 2, 3]} quality={85} alt="" />
+          <div class="card-label">To go</div>
+        </div>
+        <div class="card fan-br">
+          <Image src={artOkimasu} width={212} densities={[1, 2, 3]} quality={85} alt="" />
+          <div class="card-label">To wake up</div>
+        </div>
+        <div class="card fan-tr">
+          <Image src={artOokii} width={212} densities={[1, 2, 3]} quality={85} alt="" />
+          <div class="card-label">Big</div>
+        </div>
+
+        <svg class="spark" style="left:212px; top:-18px; transform:rotate(-12deg)" viewBox="0 0 30 30"><path d="M15 2 L18 12 L28 15 L18 18 L15 28 L12 18 L2 15 L12 12 Z" fill="#FFFFFF"/></svg>
+        <svg class="spark" style="right:-6px; top:330px; width:28px; height:28px" viewBox="0 0 30 30"><path d="M15 2 L18 12 L28 15 L18 18 L15 28 L12 18 L2 15 L12 12 Z" fill="#FFA3EA"/></svg>
+        <svg class="spark" style="left:-8px; top:360px; width:26px; height:26px; transform:rotate(10deg)" viewBox="0 0 30 30"><path d="M15 2 L18 12 L28 15 L18 18 L15 28 L12 18 L2 15 L12 12 Z" fill="#5BB8FF"/></svg>
       </div>
     </div>
   </section>
 
-  <!-- SCREENSHOTS -->
-  <section class="screenshots-section">
-    <div class="screenshots-heading">
+  <!-- FEATURES -->
+  <section class="features-section">
+    <div class="features-heading">
       <h2>Everything you need<br>to master Japanese</h2>
-      <p>Study, drill conjugations, quiz yourself — and track your progress.</p>
+      <p>Study, drill conjugations, quiz yourself, and track your progress.</p>
     </div>
 
-    <!-- feature grid: 2×2 on desktop, stacked on mobile -->
     <div class="features-grid">
 
       <article class="feature-row f-vocab">
         <div class="feature-media">
-          <Image class="feature-card" src={cardImasu} width={200} densities={[1, 2, 3]} quality={90} alt="Illustrated vocabulary card" />
+          <div class="card">
+            <div class="badge">居る</div>
+            <Image src={artImasu} width={186} densities={[1, 2, 3]} quality={85} alt="Illustrated vocabulary card" />
+            <div class="card-label">To exist</div>
+          </div>
         </div>
         <div class="feature-copy">
           <span class="tag">Vocabulary</span>
@@ -689,14 +750,15 @@ const playStoreUrl = 'https://play.google.com/store/apps/details?id=app.onigiris
         <div class="feature-media">
           <div class="phone">
             <div class="phone-screen">
-              <Image src={screenCardFlipped} width={200} densities={[1, 2, 3]} quality={90} alt="Conjugation screen" />
+              <Image src={screenCardFlipped} width={188} densities={[1, 2, 3]} quality={85} alt="Conjugation screen" />
             </div>
           </div>
         </div>
         <div class="feature-copy">
           <span class="tag">Conjugation</span>
           <h3>More than flashcards.</h3>
-          <p>Plain, polite, past, te, tai — drill every form you actually need.</p>
+          <p>Plain, polite, past, te, tai: drill every form you actually need.</p>
+          <span class="jp-pair" lang="ja">食べる<span class="arrow">→</span>食べた</span>
         </div>
       </article>
 
@@ -704,7 +766,7 @@ const playStoreUrl = 'https://play.google.com/store/apps/details?id=app.onigiris
         <div class="feature-media">
           <div class="phone">
             <div class="phone-screen">
-              <Image src={screenQuiz} width={200} densities={[1, 2, 3]} quality={90} alt="Quiz screen" />
+              <Image src={screenQuiz} width={188} densities={[1, 2, 3]} quality={85} alt="Quiz screen" />
             </div>
           </div>
         </div>
@@ -719,7 +781,7 @@ const playStoreUrl = 'https://play.google.com/store/apps/details?id=app.onigiris
         <div class="feature-media">
           <div class="phone">
             <div class="phone-screen">
-              <Image src={screenStatsWord} width={200} densities={[1, 2, 3]} quality={90} alt="Word stats screen" />
+              <Image src={screenStatsOverall} width={188} densities={[1, 2, 3]} quality={85} alt="Progress screen" />
             </div>
           </div>
         </div>
