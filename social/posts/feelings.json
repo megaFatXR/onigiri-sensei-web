@@ -1,0 +1,14 @@
+{
+  "template": "words",
+  "title": "6 feelings\nin Japanese",
+  "color": "bubblegum",
+  "cover": ["sabishii", "kowai", "hazukashii"],
+  "words": [
+    { "id": "ureshii", "en": "happy" },
+    "kanashii",
+    { "id": "kowai", "en": "scared, scary" },
+    { "id": "hazukashii", "en": "embarrassed, shy" },
+    "sabishii",
+    { "id": "tanoshii", "en": "fun" }
+  ]
+}

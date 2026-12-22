@@ -1,0 +1,13 @@
+{
+  "template": "conjugation",
+  "word": "mimasu",
+  "en": "to watch, see",
+  "color": "bubblegum",
+  "forms": {
+    "negative": "don't watch",
+    "past": "watched",
+    "past_negative": "didn't watch",
+    "tai": "want to watch",
+    "te": "watch, and …"
+  }
+}

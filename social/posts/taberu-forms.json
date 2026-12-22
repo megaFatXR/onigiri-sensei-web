@@ -1,0 +1,12 @@
+{
+  "template": "conjugation",
+  "word": "tabemasu",
+  "color": "sky",
+  "forms": {
+    "negative": "don't eat",
+    "past": "ate",
+    "past_negative": "didn't eat",
+    "tai": "want to eat",
+    "te": "eat, and …"
+  }
+}

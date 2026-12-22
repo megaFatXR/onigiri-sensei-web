@@ -1,0 +1,5 @@
+{
+  "template": "quiz",
+  "color": "coral",
+  "words": ["kutsu", { "id": "megane", "en": "glasses" }, { "id": "boushi", "en": "hat" }]
+}

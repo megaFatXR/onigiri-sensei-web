@@ -9,7 +9,9 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "social": "node social/render.mjs",
+    "social:post": "node social/post.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.3",

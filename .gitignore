@@ -16,9 +16,14 @@ pnpm-debug.log*
 # environment variables
 .env
 .env.production
+# Instagram token for social/post.mjs. This repo is public: never commit it.
+.env*.local
 
 # macOS-specific files
 .DS_Store
 
 # jetbrains setting folder
 .idea/
+
+# Rendered Instagram slides, regenerable from social/posts/
+social/out/

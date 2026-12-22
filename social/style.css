@@ -1,0 +1,126 @@
+/* Instagram slides, 1080 × 1350 (4:5). Same sticker look as the store screens in
+   ../app-store-screens.html: flat fills, ink outlines, hard ink lips, no blur.
+   Keep content 70px off the sides: the profile grid crops 4:5 posts to 3:4. */
+:root {
+  --ink: #111111; --ink-soft: #3a3530; --white: #FFFFFF;
+  --bubblegum: #FFA3EA; --lime: #E6F24B; --sky: #5BB8FF; --violet: #6C47FF;
+  --gold: #FFBE3B; --coral: #FF7168; --sage: #3FD46A;
+  --jp: 'Zen Maru Gothic', sans-serif;
+}
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Fredoka', 'Zen Maru Gothic', sans-serif; color: var(--ink); }
+
+.slide {
+  width: 1080px; height: 1350px; position: relative; overflow: hidden;
+  padding: 64px 74px 52px; background: var(--bg);
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+}
+.slide.on-dark { color: var(--white); }
+.main { flex: 1; min-height: 0; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; }
+
+.jp { font-family: var(--jp); font-weight: 900; }
+[data-fit] { white-space: nowrap; max-width: 100%; }
+
+.tag {
+  display: inline-block; font-size: 36px; font-weight: 600; color: var(--ink); background: var(--white);
+  border: 6px solid var(--ink); border-radius: 999px; padding: 10px 36px 13px;
+  box-shadow: 7px 7px 0 var(--ink); transform: rotate(-3deg);
+}
+.tag.r { transform: rotate(3deg); }
+.headline { font-size: 118px; font-weight: 700; line-height: 1.02; letter-spacing: -1px; }
+.headline.md { font-size: 84px; }
+.sub { font-size: 42px; font-weight: 500; line-height: 1.35; opacity: .78; }
+.on-dark .sub { opacity: .9; }
+
+/* card: the app's main card as a sticker */
+.card {
+  position: relative; background: var(--white); color: var(--ink); border: 7px solid var(--ink);
+  border-radius: 56px; padding: 20px 20px 0; box-shadow: 13px 15px 0 var(--ink); width: var(--w);
+}
+.card img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 34px; }
+.card .label { font-size: 56px; font-weight: 700; color: var(--ink-soft); padding: 16px 10px 24px; }
+.tilt-l { transform: rotate(-2deg); } .tilt-r { transform: rotate(2deg); }
+
+/* round sticker on a card's corner */
+.badge {
+  position: absolute; z-index: 2; display: flex; align-items: center; justify-content: center;
+  min-width: 170px; height: 170px; padding: 0 30px; border: 7px solid var(--ink); border-radius: 999px;
+  box-shadow: 8px 10px 0 var(--ink); background: var(--accent); color: var(--ink);
+  font-family: var(--jp); font-weight: 900; font-size: 62px; white-space: nowrap;
+}
+.badge.tr { top: -46px; right: -70px; transform: rotate(8deg); }
+.badge.check { background: var(--sage); padding: 0; width: 170px; }
+.badge.check svg { width: 100px; height: 100px; }
+
+/* quiz answers */
+.options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 30px; width: 100%; }
+.option {
+  display: flex; align-items: center; gap: 20px; height: 118px; padding: 0 28px 4px 18px; background: var(--white);
+  color: var(--ink); border: 6px solid var(--ink); border-radius: 999px; box-shadow: 7px 9px 0 var(--ink);
+}
+.option .letter {
+  flex: none; width: 70px; height: 70px; border-radius: 50%; background: var(--accent); border: 5px solid var(--ink);
+  font-size: 38px; font-weight: 700; display: flex; align-items: center; justify-content: center;
+}
+.option .fitbox { flex: 1; min-width: 0; padding-right: 20px; }
+.option .jp { font-size: 60px; }
+
+/* speech bubble: the answer */
+.bubble {
+  position: relative; background: var(--lime); color: var(--ink); border: 7px solid var(--ink); border-radius: 60px;
+  box-shadow: 11px 13px 0 var(--ink); padding: 22px 64px 30px; max-width: 100%; margin-top: 26px;
+}
+.bubble::before {
+  content: ''; position: absolute; left: 50%; top: -31px; width: 48px; height: 48px; margin-left: -24px;
+  background: var(--lime); border-left: 7px solid var(--ink); border-top: 7px solid var(--ink); transform: rotate(45deg);
+}
+.bubble .big { font-size: 124px; line-height: 1.2; }
+.reading { font-size: 46px; font-weight: 500; }
+.reading .jp { font-size: 52px; }
+.reading .dot { opacity: .4; margin: 0 14px; }
+
+/* cover collage */
+.collage { position: relative; width: 932px; height: 640px; }
+.collage .card { position: absolute; padding-bottom: 20px; }
+.collage .c-l { --w: 400px; left: -52px; top: 190px; transform: rotate(-9deg); }
+.collage .c-r { --w: 400px; right: -52px; top: 190px; transform: rotate(9deg); }
+.collage .c-m { --w: 540px; left: 196px; top: 30px; transform: rotate(-2deg); z-index: 2; }
+
+/* conjugation */
+.swap { font-size: 84px; display: flex; justify-content: center; align-items: center; gap: 26px; }
+.chip {
+  font-size: inherit; line-height: 1.2; padding: 12px 48px 20px; flex: none; border: 6px solid var(--ink); border-radius: 999px;
+  background: var(--white); color: var(--ink); box-shadow: 6px 8px 0 var(--ink);
+}
+.chip.new { background: var(--lime); }
+.arrow { width: 74px; height: 44px; flex: none; }
+.form-panel {
+  width: 100%; background: var(--white); color: var(--ink); border: 7px solid var(--ink); border-radius: 56px;
+  box-shadow: 13px 15px 0 var(--ink); padding: 50px 46px 60px;
+}
+.form-panel .big { font-size: 170px; line-height: 1.25; }
+.form-panel .reading { font-size: 54px; } .form-panel .reading .jp { font-size: 60px; }
+.hl { background: linear-gradient(var(--lime), var(--lime)) no-repeat 0 82% / 100% 34%; border-radius: 6px; }
+
+/* recap */
+.list { width: 100%; background: var(--white); color: var(--ink); border: 7px solid var(--ink); border-radius: 50px; box-shadow: 13px 15px 0 var(--ink); overflow: hidden; }
+.row { display: flex; align-items: center; gap: 28px; padding: 0 34px 0 22px; height: var(--row-h); text-align: left; }
+.row + .row { border-top: 4px solid var(--ink); }
+.row img { height: calc(var(--row-h) - 26px); aspect-ratio: 1; object-fit: cover; border-radius: 20px; border: 4px solid var(--ink); flex: none; }
+.row .l { flex: 1.25; min-width: 0; } .row .m { flex: 1; min-width: 0; text-align: right; }
+.row .jp { font-size: 50px; line-height: 1.15; }
+.row .ro { font-size: 34px; font-weight: 500; opacity: .6; line-height: 1.15; }
+.row .en { font-size: 40px; font-weight: 600; }
+
+/* last slide */
+.icon { width: 470px; border-radius: 108px; border: 8px solid var(--ink); box-shadow: 14px 17px 0 var(--ink); display: block; transform: rotate(-3deg); }
+
+/* footer: brand on every slide, since post links aren't tappable */
+.footer { width: 100%; display: flex; align-items: center; justify-content: space-between; height: 66px; margin-top: 30px; font-size: 34px; font-weight: 600; }
+.brand { display: flex; align-items: center; gap: 16px; }
+.brand img { width: 62px; height: 62px; border-radius: 17px; border: 4px solid var(--ink); }
+.cue { display: flex; align-items: center; gap: 16px; }
+.cue .arrow { width: 56px; height: 34px; }
+
+.spark { position: absolute; width: 78px; height: 78px; z-index: 4; }
+.spark path { stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; }
