@@ -5,197 +5,75 @@
 <title>Onigiri Sensei — OG Image</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Zen+Maru+Gothic:wght@900&display=swap" rel="stylesheet">
 <style>
-  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-
-  body {
-    background: #111;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 100vh;
-    font-family: 'Nunito', sans-serif;
+  /* Same sticker look as the landing hero: flat lime, ink outlines, hard ink lips. */
+  :root {
+    --ink: #111111; --ink-soft: #3a3530; --white: #FFFFFF;
+    --bubblegum: #FFA3EA; --lime: #E6F24B; --sky: #5BB8FF;
+    --jp: 'Zen Maru Gothic', sans-serif;
   }
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #111; }
 
   /* ── 1200 × 630 — Open Graph spec ── */
   .og {
-    width: 1200px;
-    height: 630px;
-    position: relative;
-    overflow: hidden;
-    background:
-      radial-gradient(ellipse at 76% 50%, rgba(200,148,58,0.16) 0%, transparent 55%),
-      linear-gradient(138deg, #FDF8EE 0%, #F5E9CF 52%, #EDDAB4 100%);
+    width: 1200px; height: 630px; position: relative; overflow: hidden;
+    background: var(--lime); color: var(--ink); font-family: 'Fredoka', sans-serif;
   }
 
-  /* ambient oversized kana, same motif as the landing hero */
+  /* oversized outline kana, as in the landing hero */
   .og::before {
-    content: 'あ';
-    position: absolute;
-    top: -90px;
-    right: -60px;
-    font-size: 520px;
-    font-weight: 900;
-    line-height: 1;
-    color: rgba(176, 125, 46, 0.07);
-    z-index: 1;
+    content: 'あ'; position: absolute; top: -110px; right: -70px;
+    font-family: var(--jp); font-weight: 900; font-size: 560px; line-height: 1;
+    color: transparent; -webkit-text-stroke: 3px rgba(17, 17, 17, 0.13);
   }
 
-  /* ── Left text ── */
-  .og-text {
-    position: absolute;
-    left: 0;
-    top: 0;
-    bottom: 0;
-    width: 560px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 0 72px;
-    z-index: 3;
-  }
-
+  /* ── Left text. X prints the page title over the bottom-left corner,
+        so nothing goes in the last 100px on this side. ── */
+  .og-text { position: absolute; left: 60px; top: 62px; z-index: 3; }
+  .og-brand { display: flex; align-items: center; gap: 16px; font-size: 36px; font-weight: 700; margin-bottom: 40px; }
+  .og-brand img { width: 68px; height: 68px; border: 4px solid var(--ink); border-radius: 19px; }
+  .og-headline { font-size: 104px; font-weight: 700; line-height: 1.02; letter-spacing: -1.5px; margin-bottom: 40px; }
   .og-tag {
-    font-size: 15px;
-    font-weight: 800;
-    letter-spacing: 4px;
-    text-transform: uppercase;
-    color: #B07D2E;
-    margin-bottom: 16px;
+    display: inline-block; font-size: 28px; font-weight: 600; background: var(--white);
+    border: 4px solid var(--ink); border-radius: 999px; padding: 8px 26px 10px;
+    box-shadow: 5px 5px 0 var(--ink); transform: rotate(-2deg);
   }
 
-  .og-divider {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    color: #B07D2E;
-    margin-bottom: 24px;
+  /* ── Two cards on the right ── */
+  .card {
+    position: absolute; background: var(--white); border: 5px solid var(--ink); border-radius: 36px;
+    padding: 13px 13px 0; box-shadow: 9px 10px 0 var(--ink);
   }
-
-  .og-divider::before,
-  .og-divider::after {
-    content: '';
-    width: 44px;
-    height: 1px;
-    background: currentColor;
-    opacity: 0.35;
+  .card img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 23px; }
+  .card .label { font-size: 36px; font-weight: 600; color: var(--ink-soft); text-align: center; padding: 12px 6px 18px; white-space: nowrap; }
+  .c-1 { width: 318px; left: 624px; top: 58px; transform: rotate(-5deg); z-index: 2; }
+  .c-2 { width: 296px; left: 878px; top: 206px; transform: rotate(5deg); }
+  .badge {
+    position: absolute; top: -64px; right: -8px; width: 122px; height: 122px; z-index: 2;
+    display: flex; align-items: center; justify-content: center; transform: rotate(10deg);
+    background: var(--bubblegum); border: 5px solid var(--ink); border-radius: 999px; box-shadow: 5px 6px 0 var(--ink);
+    font-family: var(--jp); font-weight: 900; font-size: 44px;
   }
-
-  .og-diamond {
-    width: 9px;
-    height: 9px;
-    background: currentColor;
-    transform: rotate(45deg);
-    opacity: 0.65;
-    flex-shrink: 0;
-  }
-
-  .og-headline {
-    font-size: 88px;
-    font-weight: 900;
-    color: #2C1A06;
-    line-height: 1.04;
-    margin-bottom: 26px;
-  }
-
-  .og-bullets {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-    font-size: 19px;
-    font-weight: 700;
-    color: #7A5428;
-    flex-wrap: wrap;
-  }
-
-  .og-bullet-sep {
-    opacity: 0.35;
-    font-size: 22px;
-    line-height: 1;
-  }
-
-  /* ── Card fan on the right ── */
-  .og-cards {
-    position: absolute;
-    right: 0;
-    top: 0;
-    bottom: 0;
-    width: 640px;
-    z-index: 2;
-  }
-
-  .og-cards img {
-    position: absolute;
-    filter: drop-shadow(0 24px 60px rgba(90, 50, 0, 0.28));
-  }
-
-  /* back left — jitensha (bicycle) */
-  .og-cards img:nth-child(1) {
-    width: 270px;
-    top: 130px;
-    left: 6px;
-    transform: rotate(-12deg);
-    z-index: 1;
-  }
-
-  /* back right — takushii (taxi) */
-  .og-cards img:nth-child(2) {
-    width: 270px;
-    top: 130px;
-    right: 28px;
-    transform: rotate(12deg);
-    z-index: 1;
-  }
-
-  /* star — imasu (meditating sensei), large and centered */
-  .og-cards img:nth-child(3) {
-    width: 330px;
-    top: 64px;
-    left: 50%;
-    margin-left: -150px;
-    transform: rotate(2deg);
-    z-index: 2;
-  }
-
-  /* soft left-edge fade so cards blend into text area */
-  .og-fade {
-    position: absolute;
-    left: 480px;
-    top: 0;
-    width: 170px;
-    bottom: 0;
-    background: linear-gradient(to right, #F5E9CF, transparent);
-    z-index: 4;
-    pointer-events: none;
-  }
+  .spark { position: absolute; z-index: 3; width: 48px; height: 48px; }
+  .spark path { stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; }
 </style>
 </head>
 <body>
 
 <div class="og">
-
   <div class="og-text">
-    <div class="og-tag">Onigiri Sensei</div>
-    <div class="og-divider"><span class="og-diamond"></span></div>
+    <div class="og-brand"><img src="src/assets/icon.png" alt="">Onigiri Sensei</div>
     <h1 class="og-headline">Japanese<br>that sticks.</h1>
-    <div class="og-bullets">
-      <span>Vocabulary</span>
-      <span class="og-bullet-sep">·</span>
-      <span>Conjugation</span>
-      <span class="og-bullet-sep">·</span>
-      <span>Quizzes</span>
-    </div>
+    <span class="og-tag">Free on iOS &amp; Android</span>
   </div>
 
-  <div class="og-cards">
-    <img src="src/assets/card-jitensha.png" alt="">
-    <img src="src/assets/card-takushii.png" alt="">
-    <img src="src/assets/card-imasu.png" alt="">
-  </div>
+  <div class="card c-1"><img src="src/assets/art/ikimasu.jpg" alt=""><div class="label">To go</div></div>
+  <div class="card c-2"><div class="badge">みる</div><img src="src/assets/art/mimasu.jpg" alt=""><div class="label">To see</div></div>
 
-  <div class="og-fade"></div>
-
+  <svg class="spark" style="left:1010px; top:66px; transform:rotate(-12deg)" viewBox="0 0 30 30"><path d="M15 2 L18 12 L28 15 L18 18 L15 28 L12 18 L2 15 L12 12 Z" fill="#FFFFFF"/></svg>
+  <svg class="spark" style="left:790px; top:530px; width:42px; height:42px" viewBox="0 0 30 30"><path d="M15 2 L18 12 L28 15 L18 18 L15 28 L12 18 L2 15 L12 12 Z" fill="#5BB8FF"/></svg>
 </div>
 
 </body>

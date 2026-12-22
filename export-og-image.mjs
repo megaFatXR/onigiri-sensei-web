@@ -1,8 +1,10 @@
 /**
  * export-og-image.mjs
  *
- * Screenshots og-image.html (1200 × 630) and writes it to public/og-image.jpg,
+ * Screenshots og-image.html (1200 × 630) and writes it to public/og-image-2.jpg,
  * which the landing page references in its og:image / twitter:image tags.
+ * After a redesign, use a new file name in both places: X and other apps keep
+ * their own copy of an image for as long as its address stays the same.
  *
  * Usage:
  *   node export-og-image.mjs
@@ -12,7 +14,7 @@ import puppeteer from 'puppeteer';
 import path from 'path';
 
 const URL = `file://${path.resolve('og-image.html')}`;
-const OUT = './public/og-image.jpg';
+const OUT = './public/og-image-2.jpg';
 
 (async () => {
   console.log('🍙 Launching browser…');
@@ -28,6 +30,8 @@ const OUT = './public/og-image.jpg';
 
   console.log(`📄 Loading ${URL}`);
   await page.goto(URL, { waitUntil: 'networkidle0', timeout: 30000 });
+
+  await page.evaluate(() => document.fonts.ready);
 
   const og = await page.$('.og');
   if (!og) {
