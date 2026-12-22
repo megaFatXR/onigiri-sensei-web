@@ -3,6 +3,8 @@
   "word": "mimasu",
   "en": "to watch, see",
   "color": "bubblegum",
+  "badge": "みる",
+  "recap": false,
   "forms": {
     "negative": "don't watch",
     "past": "watched",

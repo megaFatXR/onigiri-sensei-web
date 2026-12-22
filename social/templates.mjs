@@ -3,8 +3,8 @@ import path from 'node:path';
 import fs from 'node:fs';
 import { APP_DIR, cap, fileUrl, getForm, getWord, getWordWithArt, pickDistractors, releasedIds, seededRng, shuffle } from './data.mjs';
 
-// Change the name here once the account exists, e.g. '@onigirisensei'.
-const BRAND = 'Onigiri Sensei';
+// The Instagram handle, shown in every slide's footer.
+const BRAND = '@onigirisensei.app';
 const ICON = fileUrl(path.join(APP_DIR, 'assets/images/icon.png'));
 
 const COLORS = {
@@ -142,7 +142,7 @@ function conjugation(post) {
   if (forms.length < 2 || forms.length > 8) throw new Error('conjugation posts take 2 to 8 forms');
   const dict = w.forms.dictionary;
   const slides = [slide(color, `
-    ${card(w, { width: 620, cls: 'tilt-l', label: false, badge: `<div class="badge tr">${w.kanji ?? w.kana}</div>` }).replace('--w:620px', '--w:620px;padding-bottom:20px')}
+    ${card(w, { width: 620, cls: 'tilt-l', label: false, badge: `<div class="badge tr">${post.badge ?? w.kanji ?? w.kana}</div>` }).replace('--w:620px', '--w:620px;padding-bottom:20px')}
     <div><span class="tag" style="margin-bottom:34px">${esc(post.tag ?? 'Conjugation')}</span>
     <h1 class="headline">${lines(post.title ?? `One ${w.type},\n${forms.length} forms`)}</h1></div>`, { extra: spark('left:90px;top:120px') })];
   // No art here: one picture can't illustrate both "ate" and "don't eat".
@@ -151,7 +151,8 @@ function conjugation(post) {
     <h1 class="headline" data-fit>${esc(f.en)}</h1>
     <div class="form-panel"><div class="big jp" data-fit>${f.stem}<span class="hl">${f.ending}</span></div>${reading(f.kanji, f.romaji)}</div>
     <div class="swap" data-fit><span class="chip jp">${f.from}</span>${arrow}<span class="chip new jp">${f.ending}</span></div>`)));
-  slides.push(recap(color, `${dict} at a glance`, [
+  // "recap": false in the post leaves this slide out.
+  if (post.recap !== false) slides.push(recap(color, `${dict} at a glance`, [
     recapRow({ kana: dict, romaji: w.romaji, en: w.en }),
     ...forms.map((f) => recapRow({ kana: `${f.stem}<span class="hl">${f.ending}</span>`, romaji: f.romaji, en: f.en })),
   ].join(''), forms.length + 1));

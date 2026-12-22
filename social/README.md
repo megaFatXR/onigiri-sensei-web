@@ -23,6 +23,8 @@ descriptions), and `sheet.jpg` to check the whole post at a glance.
   post, copy `posts/taberu-forms.json`; the English is written by hand there,
   because "ate" can't be derived from "to eat". An optional `"en"` replaces the
   word's own meaning (みる as "to watch" instead of "to see").
+  `"recap": false` leaves out the "at a glance" slide, and `"badge"` replaces the
+  kanji on the cover (みる instead of 見る).
 - **Word entries** are ids from `words.json`, or `{ "id", "en", "wrong" }` to
   override the English or a quiz's three wrong answers.
 - **Caption:** put a `"caption"` in the post's JSON to replace the drafted one.
